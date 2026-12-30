@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-bg: #07060c;
+  --color-surface: #12101a;
+  --color-surface-2: #1a1724;
+  --color-fg: #f4eef6;
+  --color-muted: #9a90a6;
+  --color-primary: #ff3d7a;
+  --color-primary-soft: #ff8aaf;
+  --color-border: #2a2436;
+  --radius: 0.9rem;
+}
+
+@layer base {
+  html, body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  body {
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-primary) 8%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-primary) 8%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: center top;
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: #1a0610;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border);
+    background: color-mix(in oklab, var(--color-bg) 70%, transparent);
+    padding: 0.65rem 0.85rem;
+    color: var(--color-fg);
+    outline: none;
+  }
+  .field:focus {
+    border-color: var(--color-primary);
+  }
+}
